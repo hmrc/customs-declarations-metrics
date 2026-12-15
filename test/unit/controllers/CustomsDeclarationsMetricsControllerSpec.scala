@@ -91,10 +91,11 @@ class CustomsDeclarationsMetricsControllerSpec extends UnitSpec {
         await(result) shouldBe wrongPayloadErrorResult
       }
 
+      val parseError: String = NoJsonPayloadRequest.body.failed.get.getMessage
+
       PassByNameVerifier(mockLogger, "error")
         .withByNameParam[String](
-          """Request does not contain a valid JSON body No content to map due to end-of-input
-            | at [Source: (String)""; line: 1, column: 0]""".stripMargin)
+          s"""Request does not contain a valid JSON body $parseError""".stripMargin)
         .verify()
     }
 
